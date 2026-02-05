@@ -1,0 +1,167 @@
+HVAC SAFETY STANDARDS AND REGULATIONS
+=====================================
+
+EPA SECTION 608 CERTIFICATION
+-----------------------------
+
+The Clean Air Act Section 608 regulations govern the handling of refrigerants. Key requirements:
+
+CERTIFICATION TYPES:
+- Type I: Small appliances (5 lbs or less charge)
+- Type II: High-pressure refrigerants (most AC/heat pumps)
+- Type III: Low-pressure refrigerants (large chillers)
+- Universal: All types combined
+
+KEY REQUIREMENTS:
+- Must recover refrigerant before opening systems
+- Must use certified recovery equipment
+- Must not vent refrigerants to atmosphere
+- Must keep records of refrigerant purchases and usage
+- Must repair leaks in systems with 50+ lbs charge
+- Violations can result in fines up to $44,539 per day per violation
+
+RECOVERY REQUIREMENTS:
+- Recover to required vacuum levels before opening
+- Different levels for different equipment types
+- Verify recovery equipment certification
+
+OSHA SAFETY STANDARDS
+---------------------
+
+GENERAL DUTY CLAUSE:
+Employers must provide a workplace free from recognized hazards likely to cause death or serious harm.
+
+LOCKOUT/TAGOUT (LOTO):
+- Control hazardous energy before servicing
+- Apply personal locks and tags
+- Verify zero energy state
+- Never remove another person's lock
+
+ELECTRICAL SAFETY:
+- NFPA 70E requirements for arc flash protection
+- Proper PPE based on hazard level
+- Qualified person requirements
+- Safe work practices
+
+FALL PROTECTION:
+- Required at heights over 6 feet
+- Proper ladder usage
+- Roof safety considerations
+
+CONFINED SPACES:
+- Permit required for many spaces
+- Atmospheric testing required
+- Trained entrant, attendant, and supervisor
+
+PERSONAL PROTECTIVE EQUIPMENT (PPE)
+-----------------------------------
+
+MINIMUM PPE FOR HVAC WORK:
+- Safety glasses or goggles
+- Work gloves (appropriate for task)
+- Steel-toed boots
+- Long pants
+
+ADDITIONAL PPE AS NEEDED:
+- Refrigerant-rated gloves for charging
+- Face shield for electrical work
+- Hearing protection around loud equipment
+- Respiratory protection for certain tasks
+- Fall protection for elevated work
+
+REFRIGERANT SAFETY
+------------------
+
+HAZARDS:
+- Frostbite from rapid evaporation
+- Asphyxiation in enclosed spaces (displaces oxygen)
+- Cardiac sensitization at high concentrations
+- Decomposition products if exposed to flame (phosgene gas)
+
+SAFE HANDLING:
+- Work in well-ventilated areas
+- Wear appropriate PPE
+- Never heat refrigerant cylinders with open flame
+- Store cylinders upright and secured
+- Know refrigerant properties and safety data
+
+ELECTRICAL SAFETY
+-----------------
+
+HAZARDS:
+- Electrocution (can be fatal at low currents)
+- Arc flash burns
+- Arc blast injuries
+- Fire from electrical faults
+
+SAFE PRACTICES:
+- De-energize before working when possible
+- Use proper test equipment rated for voltage
+- Maintain safe working distances
+- One-hand rule when testing live circuits
+- Never work alone on high-voltage systems
+
+CAPACITOR SAFETY:
+- Capacitors store lethal energy
+- Always discharge before handling
+- Use appropriate discharge resistor
+- Verify discharge with meter
+
+COMBUSTION SAFETY
+-----------------
+
+GAS APPLIANCES:
+- Check for gas leaks with approved detector
+- Never use flame to check for leaks
+- Ensure proper combustion air
+- Test for carbon monoxide
+- Verify proper venting
+
+CARBON MONOXIDE (CO):
+- Colorless, odorless, deadly
+- Install CO detectors in occupied spaces
+- Test combustion appliances annually
+- Know symptoms of CO poisoning
+- Evacuate and ventilate if high CO detected
+
+LADDER AND FALL SAFETY
+----------------------
+
+LADDER SELECTION:
+- Proper height for task
+- Correct duty rating
+- Appropriate type (step, extension, platform)
+
+LADDER SETUP:
+- Level, firm surface
+- 4:1 ratio for extension ladders
+- Face ladder when climbing
+- Three points of contact
+- Don't overreach
+
+ROOF SAFETY:
+- Assess roof condition before access
+- Be aware of skylights and openings
+- Use fall protection as required
+- Consider weather conditions
+
+EMERGENCY PROCEDURES
+--------------------
+
+KNOW BEFORE YOU GO:
+- Location of emergency exits
+- Location of first aid kit
+- Emergency contact numbers
+- How to shut off utilities
+
+REFRIGERANT EXPOSURE:
+- Move to fresh air immediately
+- Seek medical attention if symptoms occur
+- Flush eyes with water if contact
+- Warm frostbitten skin gradually
+
+ELECTRICAL SHOCK:
+- Don't touch victim if still in contact with source
+- De-energize if possible
+- Call 911
+- Begin CPR if trained and needed

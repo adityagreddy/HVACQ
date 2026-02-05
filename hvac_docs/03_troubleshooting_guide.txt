@@ -1,0 +1,172 @@
+HVAC TROUBLESHOOTING GUIDE
+==========================
+
+DIAGNOSTIC MINDSET
+------------------
+
+Effective HVAC troubleshooting requires systematic thinking, not guessing. A master technician:
+- Gathers complete information before acting
+- Uses all senses (sight, sound, smell, touch)
+- Applies technical knowledge to form hypotheses
+- Tests hypotheses methodically
+- Documents findings and repairs
+
+THE SIX-STEP TROUBLESHOOTING METHOD
+-----------------------------------
+
+STEP 1: GATHER INFORMATION
+- Interview the customer about symptoms and history
+- When did the problem start?
+- Is it constant or intermittent?
+- Any recent changes or repairs?
+- Review equipment history and maintenance records
+
+STEP 2: VERIFY THE COMPLAINT
+- Don't assume - confirm the problem exists
+- Set thermostat to create demand
+- Observe system operation
+- Take initial measurements
+
+STEP 3: PERFORM VISUAL INSPECTION
+- Check obvious items: breakers, disconnects, filters
+- Look for visible damage, corrosion, ice
+- Check for proper airflow
+- Inspect electrical connections
+- Look for refrigerant oil stains (leak indicators)
+
+STEP 4: ISOLATE THE PROBLEM
+- Determine if problem is mechanical, electrical, or refrigerant
+- Use process of elimination
+- Test components in logical order
+- Work from simple to complex
+
+STEP 5: REPAIR THE FAULT
+- Use proper parts and procedures
+- Follow manufacturer guidelines
+- Consider root cause, not just symptoms
+- Don't create new problems
+
+STEP 6: VERIFY REPAIR
+- Test complete system operation
+- Take post-repair measurements
+- Confirm customer satisfaction
+- Document all work performed
+
+COMMON COOLING PROBLEMS
+-----------------------
+
+SYSTEM NOT COOLING:
+
+Check electrical:
+- Thermostat calling for cooling?
+- Contactor pulling in?
+- Compressor receiving power?
+- Capacitors within tolerance?
+
+Check airflow:
+- Filter clean?
+- Evaporator coil clean?
+- Blower operating?
+- Ductwork intact?
+
+Check refrigerant:
+- Suction and discharge pressures?
+- Superheat and subcooling?
+- Signs of leaks?
+
+SYSTEM FREEZING UP:
+
+Common causes:
+- Dirty filter or coil (airflow restriction)
+- Low refrigerant charge
+- Blower motor failure
+- Metering device restriction
+- Low ambient operation
+
+COMPRESSOR NOT STARTING:
+
+Electrical checks:
+- Voltage at compressor?
+- Capacitor good?
+- Overload open?
+- Contactor coil energized?
+
+Mechanical checks:
+- Compressor mechanically seized?
+- Pressure differential too high?
+- Internal overload open?
+
+HIGH HEAD PRESSURE:
+
+Possible causes:
+- Dirty condenser coil
+- Condenser fan failure
+- Overcharge
+- Air in system
+- Restriction in liquid line
+
+LOW SUCTION PRESSURE:
+
+Possible causes:
+- Low charge
+- Evaporator airflow restriction
+- Metering device restriction
+- Compressor valve damage
+
+COMMON HEATING PROBLEMS
+-----------------------
+
+GAS FURNACE NOT HEATING:
+
+Check sequence:
+1. Thermostat calling for heat?
+2. Inducer motor running?
+3. Pressure switch closed?
+4. Igniter glowing/sparking?
+5. Gas valve opening?
+6. Flame sensor detecting flame?
+7. Blower starting after delay?
+
+HEAT PUMP NOT HEATING:
+
+Additional considerations:
+- Reversing valve operation
+- Defrost cycle function
+- Auxiliary heat staging
+- Outdoor coil condition
+
+DIAGNOSTIC MEASUREMENTS
+-----------------------
+
+TEMPERATURE MEASUREMENTS:
+- Supply air: Should be 15-20°F warmer/cooler than return
+- Superheat: Typically 10-15°F at evaporator outlet
+- Subcooling: Typically 10-15°F at condenser outlet
+- Temperature split: Difference between supply and return
+
+PRESSURE MEASUREMENTS:
+- Always correlate with saturation temperature
+- Compare to manufacturer specifications
+- Consider ambient conditions
+
+ELECTRICAL MEASUREMENTS:
+- Voltage: Within 10% of rated
+- Amperage: Compare to nameplate RLA/FLA
+- Resistance: Compare to specifications
+
+AIRFLOW MEASUREMENTS:
+- Typically 400 CFM per ton for cooling
+- Use temperature rise/drop to estimate
+- Static pressure indicates restriction
+
+DOCUMENTATION
+-------------
+
+Always document:
+- Initial conditions and measurements
+- Tests performed
+- Parts replaced
+- Final operating conditions
+- Recommendations for customer
+
+Good documentation protects you and helps future technicians.

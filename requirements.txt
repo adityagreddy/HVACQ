@@ -1,0 +1,24 @@
+# Core AI/ML Dependencies
+openai>=1.0.0
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-huggingface>=0.1.0
+langchain-chroma>=0.1.0
+sentence-transformers>=2.2.0
+
+# Voice Processing
+SpeechRecognition>=3.10.0
+pyttsx3>=2.90
+PyAudio>=0.2.13
+
+# Web Framework
+streamlit>=1.29.0
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.24.0
+
+# Optional: For better audio on some systems
+# portaudio19-dev (system dependency for PyAudio)

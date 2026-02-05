@@ -1,0 +1,35 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Streamlit
+.streamlit/
+
+# App Data
+user_history.json
+data/
+chroma_db/
+
+# Local Dev
+brain/
+artifacts/
+.gemini/
+.agent/
+*.md
+!README.md
+!EXPLANATION.md
+
+# Audio/Temporary files
+temp_*.mp3
+*.wav
+
+# System
+.DS_Store
+Thumbs.db

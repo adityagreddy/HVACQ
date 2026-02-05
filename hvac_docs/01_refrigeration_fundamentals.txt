@@ -1,0 +1,47 @@
+REFRIGERATION FUNDAMENTALS
+==========================
+
+THE REFRIGERATION CYCLE
+-----------------------
+
+The refrigeration cycle is the foundation of all HVAC cooling systems. It operates on four main processes:
+
+1. COMPRESSION
+The compressor receives low-pressure, low-temperature refrigerant vapor from the evaporator. It compresses this vapor, raising both its pressure and temperature significantly. The compressor is often called the "heart" of the refrigeration system.
+
+2. CONDENSATION
+The high-pressure, high-temperature vapor travels to the condenser coil. Here, heat is rejected to the outdoor air (or water in water-cooled systems). As heat is removed, the refrigerant condenses into a high-pressure liquid. The condenser fan helps dissipate heat more efficiently.
+
+3. EXPANSION
+The high-pressure liquid refrigerant passes through the expansion device (metering device). This can be a TXV (thermostatic expansion valve), capillary tube, or electronic expansion valve. The pressure drops dramatically, causing the refrigerant temperature to drop as well.
+
+4. EVAPORATION
+The low-pressure, low-temperature refrigerant enters the evaporator coil. Here, it absorbs heat from the indoor air, causing the refrigerant to evaporate into a vapor. This is where actual cooling occurs. The refrigerant then returns to the compressor to repeat the cycle.
+
+KEY CONCEPTS
+------------
+
+SUPERHEAT: The temperature increase of refrigerant vapor above its saturation (boiling) point. Measured at the evaporator outlet. Normal superheat is typically 10-15°F. High superheat indicates undercharge or restricted flow. Low superheat indicates overcharge or flooding.
+
+SUBCOOLING: The temperature decrease of liquid refrigerant below its saturation (condensing) point. Measured at the condenser outlet. Normal subcooling is typically 10-15°F. High subcooling indicates overcharge. Low subcooling indicates undercharge.
+
+SATURATION TEMPERATURE: The temperature at which a refrigerant changes state (liquid to vapor or vice versa) at a given pressure. This is the basis for pressure-temperature relationships used in diagnosis.
+
+REFRIGERANT PROPERTIES
+----------------------
+
+R-410A: Modern HFC refrigerant used in most new residential systems. Operating pressures are significantly higher than R-22. Requires POE (polyolester) oil. Must be charged as a liquid due to its zeotropic blend properties.
+
+R-22: Legacy HCFC refrigerant being phased out due to ozone depletion potential. Still found in many existing systems. Uses mineral oil. Can be charged as liquid or vapor.
+
+R-134a: Common in automotive and some commercial applications. Lower pressure refrigerant. Uses PAG or POE oil depending on application.
+
+SAFETY CONSIDERATIONS
+---------------------
+
+- Never mix refrigerants
+- Always recover refrigerant before opening a system
+- EPA Section 608 certification required for handling refrigerants
+- Refrigerants displace oxygen in enclosed spaces
+- High-pressure refrigerants can cause frostbite and eye injury
+- Always use proper PPE including safety glasses and gloves

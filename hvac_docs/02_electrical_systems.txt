@@ -1,0 +1,89 @@
+HVAC ELECTRICAL SYSTEMS
+=======================
+
+BASIC ELECTRICAL CONCEPTS
+-------------------------
+
+VOLTAGE (V): The electrical pressure or potential difference that pushes current through a circuit. Residential systems typically use 120V for controls and 240V for compressors and large motors.
+
+CURRENT (A): The flow of electrons through a conductor. Measured in amperes (amps). Higher current means more electrical load.
+
+RESISTANCE (Ω): Opposition to current flow, measured in ohms. Components like heating elements have specific resistance values.
+
+OHM'S LAW: V = I × R
+- Voltage = Current × Resistance
+- This fundamental relationship is essential for troubleshooting
+
+POWER (W): The rate of energy consumption. P = V × I for DC and simple AC circuits.
+
+COMMON HVAC ELECTRICAL COMPONENTS
+---------------------------------
+
+CONTACTORS: Electrically controlled switches that handle high-current loads. The control circuit (24V) energizes a coil that pulls in contacts to complete the power circuit (240V). Check for pitted or welded contacts. Measure coil resistance (typically 10-20 ohms).
+
+CAPACITORS: Store electrical energy to help motors start and run efficiently.
+- Start Capacitors: Higher microfarad rating, used briefly during startup
+- Run Capacitors: Lower microfarad rating, remain in circuit during operation
+- Dual Capacitors: Combine both fan and compressor capacitors in one unit
+Test with a capacitor tester or multimeter with capacitance function.
+
+RELAYS: Smaller switching devices for control circuits. Potential relays sense back-EMF. Current relays sense motor current.
+
+TRANSFORMERS: Convert voltage levels. Most HVAC systems use 24VAC control voltage from a step-down transformer. Check primary and secondary windings for continuity.
+
+MOTORS: Convert electrical energy to mechanical energy.
+- PSC (Permanent Split Capacitor): Most common, uses run capacitor
+- ECM (Electronically Commutated Motor): Variable speed, high efficiency
+- Single Phase Induction: Requires start mechanism
+
+TROUBLESHOOTING ELECTRICAL SYSTEMS
+----------------------------------
+
+SAFETY FIRST:
+- Always lock out/tag out before working on electrical systems
+- Verify zero energy state with a meter
+- Capacitors can hold lethal charge - discharge safely
+- Never bypass safety devices
+
+SYSTEMATIC APPROACH:
+1. Gather information (symptoms, history)
+2. Verify the complaint
+3. Check obvious items first (breakers, disconnects, filters)
+4. Use wiring diagrams
+5. Test components systematically
+6. Isolate the fault
+7. Repair and verify
+
+COMMON ELECTRICAL FAULTS:
+- Open circuits: No continuity, infinite resistance
+- Short circuits: Unintended path, very low resistance
+- Grounded circuits: Current leaking to ground
+- High resistance connections: Cause heat, voltage drop
+
+READING WIRING DIAGRAMS
+-----------------------
+
+LADDER DIAGRAMS: Show logical flow of circuits. Power on left, neutral on right. Each "rung" is a complete circuit.
+
+SCHEMATIC DIAGRAMS: Show electrical relationship between components without regard to physical location.
+
+PICTORIAL DIAGRAMS: Show components as they appear physically with wiring connections.
+
+Common symbols:
+- Normally Open (NO): Contact is open until energized
+- Normally Closed (NC): Contact is closed until energized
+- Coil: Electromagnetic device (relay, contactor)
+- Ground: Earth connection
+
+SAFETY DEVICES
+--------------
+
+HIGH PRESSURE SWITCH: Opens on excessive head pressure. Protects compressor.
+
+LOW PRESSURE SWITCH: Opens on low suction pressure. Protects against low charge or loss of airflow.
+
+THERMAL OVERLOAD: Opens on excessive motor temperature. Protects motor windings.
+
+FUSES AND BREAKERS: Protect against overcurrent conditions.
+
+Never bypass safety devices - they exist to prevent equipment damage and fire hazards.

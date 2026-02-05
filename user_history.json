@@ -1,0 +1,18 @@
+{
+  "users": {
+    "Aditya": {
+      "first_session": "2026-02-05T15:33:26.882755",
+      "total_reflections": 2,
+      "level": "Developing",
+      "identity": "HVAC Technician in Training",
+      "reflection_history": [
+        0,
+        1,
+        2
+      ],
+      "milestones": [],
+      "last_session": "2026-02-05T15:33:48.797008"
+    }
+  },
+  "sessions": []
+}
