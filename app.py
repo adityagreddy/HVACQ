@@ -37,40 +37,49 @@ st.set_page_config(
 HISTORY_FILE = PROJECT_ROOT / "user_history.json"
 
 def load_history():
-    try:
-        if HISTORY_FILE.exists():
-            with open(HISTORY_FILE, 'r') as f:
-                return json.load(f)
-    except:
-        pass
-    return {"users": {}, "sessions": []}
+    """Load saved profiles without overwriting an invalid file."""
+    if not HISTORY_FILE.exists():
+        return {"users": {}, "sessions": []}
+    with HISTORY_FILE.open("r", encoding="utf-8") as history_file:
+        history = json.load(history_file)
+    if not isinstance(history, dict) or not isinstance(history.get("users"), dict):
+        raise ValueError("The history file does not contain a users object.")
+    return history
+
 
 def save_history(data):
+    """Replace the history file after the new contents are written."""
+    import tempfile
+
+    temporary_path = None
     try:
-        with open(HISTORY_FILE, 'w') as f:
-            json.dump(data, f, indent=2, default=str)
-    except Exception as e:
-        print(f"Save error: {e}")
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=HISTORY_FILE.parent, delete=False
+        ) as temporary_file:
+            temporary_path = Path(temporary_file.name)
+            json.dump(data, temporary_file, indent=2, ensure_ascii=False)
+            temporary_file.write("\n")
+        os.replace(temporary_path, HISTORY_FILE)
+    finally:
+        if temporary_path and temporary_path.exists():
+            temporary_path.unlink()
+
 
 def update_user_history():
     history = load_history()
-    username = st.session_state.get("username", "Unknown")
-    if username not in history["users"]:
-        history["users"][username] = {
-            "first_session": datetime.now().isoformat(),
-            "total_reflections": 0,
-            "level": "Developing",
-            "identity": "HVAC Technician in Training",
-            "reflection_history": [0],
-            "milestones": []
-        }
-    user = history["users"][username]
-    user["total_reflections"] = st.session_state.profile["reflections"]
-    user["level"] = st.session_state.profile["level"]
-    user["identity"] = st.session_state.profile["identity"]
-    user["reflection_history"] = st.session_state.profile["reflection_history"]
-    user["milestones"] = st.session_state.profile["milestones"]
-    user["last_session"] = datetime.now().isoformat()
+    profile = st.session_state.profile
+    user = history["users"].setdefault(st.session_state.username, {})
+    if not isinstance(user, dict):
+        raise ValueError("The saved profile is invalid.")
+    user.setdefault("first_session", datetime.now().isoformat())
+    user.update({
+        "total_reflections": profile["reflections"],
+        "level": profile["level"],
+        "identity": profile["identity"],
+        "reflection_history": profile["reflection_history"],
+        "milestones": profile["milestones"],
+        "last_session": datetime.now().isoformat(),
+    })
     save_history(history)
 
 # ==================== BACKGROUND ====================
@@ -248,11 +257,11 @@ def speak_browser(text):
         </script>
     """, height=0)
 
-def listen():
+def listen(timeout=5, phrase_limit=20):
     """Server-side STT via SpeechRecognition"""
     try:
         from backend.voice_engine import listen_now
-        result = listen_now(timeout=5, phrase_limit=20)
+        result = listen_now(timeout=timeout, phrase_limit=phrase_limit)
         return result if result else ""
     except KeyboardInterrupt:
         return ""
@@ -333,7 +342,7 @@ def get_response(user_input):
     """
     
     messages = [{"role": "system", "content": system_prompt}]
-    for msg in st.session_state.conversation[-6:]:
+    for msg in st.session_state.conversation[-7:-1]:
         messages.append({"role": msg["role"], "content": msg["content"]})
     messages.append({"role": "user", "content": user_input})
     
@@ -348,7 +357,7 @@ def get_response(user_input):
         return f"Transmission Error: {e}"
 
 def process_reflection(text):
-    if not text: return
+    if not text or not text.strip(): return
     st.session_state.conversation.append({"role": "user", "content": text})
     st.session_state.profile["reflections"] += 1
     
@@ -378,44 +387,92 @@ def process_reflection(text):
     st.session_state.conversation.append({"role": "assistant", "content": ai_resp})
     st.session_state.last_mentor_msg = ai_resp
     st.session_state.spoke_last = False
-    update_user_history()
+    try:
+        update_user_history()
+        st.session_state.pop("history_warning", None)
+    except (OSError, ValueError) as error:
+        st.session_state.history_warning = f"Could not save progress: {error}"
+    st.session_state.input_revision = st.session_state.get("input_revision", 0) + 1
     st.rerun()
 
 # ==================== MAIN UI ====================
+def start_session(name):
+    """Restore saved progress for a learner when available."""
+    name = name.strip().title()
+    if not name:
+        return
+    st.session_state.username = name
+    try:
+        saved = load_history()["users"].get(name, {})
+        if not isinstance(saved, dict):
+            raise ValueError("The saved profile is invalid.")
+        count = saved.get("total_reflections", 0)
+        if not isinstance(count, int) or count < 0:
+            raise ValueError("The saved reflection count is invalid.")
+        profile = st.session_state.profile
+        profile["reflections"] = count
+        if count >= 25:
+            profile["level"], profile["identity"] = "Expert", "Master Technician"
+        elif count >= 10:
+            profile["level"], profile["identity"] = "Intermediate", "Certified Tech"
+        history = saved.get("reflection_history", [])
+        milestones = saved.get("milestones", [])
+        profile["reflection_history"] = (
+            history if isinstance(history, list) and all(isinstance(n, int) for n in history)
+            else list(range(count + 1))
+        )
+        profile["milestones"] = (
+            milestones if isinstance(milestones, list) and all(isinstance(m, str) for m in milestones)
+            else []
+        )
+        profile["cross_module_identities"] = list(dict.fromkeys([
+            "HVAC Technician in Training", profile["identity"]
+        ]))
+    except (OSError, ValueError) as error:
+        st.session_state.history_warning = f"Could not load saved progress: {error}"
+    st.session_state.onboarded = True
+    st.session_state.last_mentor_msg = (
+        f"Awaiting your next reflection, {name}. What HVAC topic are we exploring?"
+    )
+    st.rerun()
+
+
 def onboarding():
     st.markdown('<div class="brand-logo" style="text-align:center; margin-top:50px;">QUERIOSITY</div>', unsafe_allow_html=True)
     st.markdown('<h3 style="text-align:center; color:rgba(255,255,255,0.7);">HVAC TRAINING LAB</h3>', unsafe_allow_html=True)
-    
-    container = st.container()
-    with container:
-        welcome = "Welcome to the Lab. I am your Socratic Mentor. Before we begin, what is your name?"
-        st.markdown(f'<div class="mentor-box"><div class="mentor-label">🛰️ Initializing...</div><p>{welcome}</p></div>', unsafe_allow_html=True)
-        
-        if not st.session_state.get("spoke_onboard", False):
-            st.session_state.spoke_onboard = True
-            speak_browser(welcome)
-            
-        name = st.text_input("NAME", placeholder="Enter your name...", label_visibility="collapsed", key="onboard_name")
-        
-        c1, c2 = st.columns(2)
-        with c1:
-            if st.button("⌨️ ENTER LAB", use_container_width=True, key="enter_lab") and name:
-                st.session_state.username = name.strip().title()
-                st.session_state.onboarded = True
-                st.session_state.last_mentor_msg = f"Awaiting your first reflection, {st.session_state.username}. What HVAC topic are we exploring?"
-                st.rerun()
-        with c2:
-            if st.button("🎤 SPEAK NAME", use_container_width=True, key="speak_name"):
-                with st.spinner("Listening..."):
-                    spoken = listen()
-                    if spoken:
-                        st.session_state.username = spoken.split()[-1].title()
-                        st.session_state.onboarded = True
-                        st.session_state.last_mentor_msg = f"Awaiting your first reflection, {st.session_state.username}. What HVAC topic are we exploring?"
-                        st.rerun()
+    welcome = "Welcome to the Lab. I am your Socratic Mentor. Before we begin, what is your name?"
+    st.markdown(f'<div class="mentor-box"><div class="mentor-label">Initializing...</div><p>{welcome}</p></div>', unsafe_allow_html=True)
+    if not st.session_state.get("spoke_onboard", False):
+        st.session_state.spoke_onboard = True
+        speak_browser(welcome)
+    name = st.text_input("NAME", placeholder="Enter your name...", label_visibility="collapsed", key="onboard_name")
+    col_enter, col_speak = st.columns(2)
+    with col_enter:
+        if st.button("ENTER LAB", use_container_width=True, key="enter_lab"):
+            if name.strip():
+                start_session(name)
+            else:
+                st.info("Enter your name to continue.")
+    with col_speak:
+        if st.button("SPEAK NAME", use_container_width=True, key="speak_name"):
+            with st.spinner("Listening on the server microphone..."):
+                spoken = listen()
+            if spoken:
+                start_session(spoken)
+            else:
+                st.info("No speech was recognized. Try again or enter your name.")
+
+@st.fragment(run_every=1)
+def listen_live():
+    st.caption("Live listening is on.")
+    spoken = listen(timeout=1)
+    if spoken:
+        process_reflection(spoken)
 
 def lab():
     p = st.session_state.profile
+    if st.session_state.get("history_warning"):
+        st.warning(st.session_state.history_warning)
     
     # Layout with sidebar
     col_main, col_stats = st.columns([2.5, 1], gap="medium")
@@ -455,7 +512,7 @@ def lab():
             speak_browser(msg)
             
         # User Input Area
-        user_in = st.text_input("YOUR REFLECTION", placeholder="Type here...", label_visibility="collapsed", key="user_reflection")
+        user_in = st.text_input("YOUR REFLECTION", placeholder="Type here...", label_visibility="collapsed", key=f"user_reflection_{st.session_state.get('input_revision', 0)}")
         
         bc1, bc2 = st.columns(2)
         with bc1:
@@ -468,16 +525,13 @@ def lab():
                 process_reflection(user_in)
 
         if st.session_state.live_listening:
-            with st.spinner("Listening continuously..."):
-                spoken = listen()
-                if spoken:
-                    process_reflection(spoken)
-                    st.rerun()
+            listen_live()
 
-        # Recent History
-        for turn in st.session_state.conversation[-2:]:
-            if turn["role"] == "user":
-                st.markdown(f'<div class="user-box">{turn["content"]}</div>', unsafe_allow_html=True)
+        if st.session_state.conversation:
+            with st.expander("Session history"):
+                for turn in st.session_state.conversation:
+                    speaker = "You" if turn["role"] == "user" else "Mentor"
+                    st.write(f"{speaker}: {turn['content']}")
 
     with col_stats:
         st.markdown('<div class="info-sidebar">', unsafe_allow_html=True)
